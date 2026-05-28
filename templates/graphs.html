@@ -1,0 +1,59 @@
+{% extends "base.html" %} {% block title %} RealFakeFace|Graph {%
+endblock %} {% block content %}
+<style>
+  .graphs_pg {
+    width: 100%;
+    height: 88vh;
+    overflow-x: hidden;
+    overflow-y: scroll;
+
+    text-align: center;
+  }
+
+  .g_title {
+    color: white;
+  }
+
+  img {
+    width: 800px;
+    height: 400px;
+  }
+
+  #cmp_g {
+    width: 800px;
+    height: 600px;
+  }
+</style>
+
+<body>
+  <div class="graphs_pg">
+    <br />
+    <h3 class="g_title"></h3>
+    <br />
+
+    <h3 class="g_title">Convolutional Neural Network</h3>
+    <br />
+    <h4 class="g_title">Accuracy Plot Graphs</h4>
+    <img src="/static/graphs/ac_CNN.png" alt="Image 3" class="g_img" /><br /><br />
+    <h4 class="g_title">Loss Plot Graph</h4>
+    <img src="/static/graphs/ls_CNN.jpg" alt="Image 4" class="g_img" /><br /><br />
+    <h4 class="g_title">Classification Report</h4>
+    <img src="/static/graphs/cr_CNN.png" alt="Image 3" class="g_img" /><br /><br />
+    <h4 class="g_title">Confusion Matrix</h4>
+    <img src="/static/graphs/cm_CNN.png" alt="Image 4" class="g_img" style="background: white" /><br /><br />
+    <br />
+    <h3 class="g_title">DenesNet</h3>
+    <br />
+    <h4 class="g_title">Accuracy Plot Graphs</h4>
+    <img src="/static/graphs/ac_DNet.png" alt="Image 3" class="g_img" /><br /><br />
+    <h4 class="g_title">Loss Plot Graph</h4>
+    <img src="/static/graphs/ls_DNet.png" alt="Image 4" class="g_img" /><br /><br />
+    <h4 class="g_title">Classification Report</h4>
+    <img src="/static/graphs/cr_DNet.png" alt="Image 3" class="g_img" /><br /><br />
+    <h4 class="g_title">Confusion Matrix</h4>
+    <img src="/static/graphs/cm_DNet.png" alt="Image 4" class="g_img" style="background: white" /><br /><br />
+    <br />
+  </div>
+</body>
+
+{% endblock %}

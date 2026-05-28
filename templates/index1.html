@@ -1,0 +1,149 @@
+{% extends 'base.html' %} {% block title %}
+RealFakeFace|Prediction {% endblock %} {% block content %}
+<style>
+  body {
+    overflow: hidden;
+    width: 100%;
+    height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .b1 {
+    background-color: blue;
+  }
+
+  .prediction {
+    margin: 30px 0;
+  }
+
+  .result {
+    background: white;
+    color: black;
+    position: relative;
+    left: 10%;
+    top: 10px;
+    padding-left: 10%;
+    font-family: san-serif;
+  }
+
+  form {
+    position: relative;
+    top: 5vh;
+    left: -40px;
+    color: #fff;
+  }
+
+  .btn-success {
+    width: 60%;
+    height: 30px;
+  }
+
+  .form-horizontal {
+    width: 50%;
+    padding: 20px 0px;
+
+    margin: 0 auto;
+    text-emphasis: center;
+
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+
+  }
+
+  #prediction_page_container {
+    min-height: 88vh;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+
+  #prediction_page_container::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #prediction_page_container::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 4px;
+  }
+
+  #prediction_page_container::-webkit-scrollbar-thumb {
+    background: #0056b3;
+    border-radius: 4px;
+  }
+
+  #prediction_page_container::-webkit-scrollbar-thumb:hover {
+    background: #003d80;
+  }
+</style>
+<div id="prediction_page_container">
+  <form class="form-horizontal" action="/submit" method="post" enctype="multipart/form-data">
+    <div class="form-group" style="text-align: center;">
+      <label style="font-weight: 700; font-size: 20px; color: black" for="pwd">Upload
+        Face Image</label>
+      <div>
+        <input type="file" class="form-control" placeholder="Hours Studied" required name="my_image" id="pwd"
+          style="width: 70%; margin-left: 15%;" />
+        {{ msg }}
+      </div>
+    </div>
+
+    <div class="button">
+      <div class="inner"></div>
+      <button type="submit">Upload</button>
+      </a>
+    </div>
+
+  </form>
+  <br />
+
+  {% if prediction %}
+  <div class="prediction"
+    style="display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 20px;">
+    <!-- Input Image -->
+    <div style="text-align: center;">
+      <img src="{{ img_path }}" height="250px" width="250px" /><br /><br />
+      <button type="button" id="pred" onclick="predictResult()">Predict</button>
+    </div>
+
+    <!-- Output Image (Will be added dynamically) -->
+    <div id="outputContainer" style="text-align: center;"></div>
+  </div>
+  {% endif %}
+
+</div>
+
+
+
+
+
+<script>
+  function predictResult() {
+    document.getElementById("pred").style.display = "none"; // Hide predict button
+
+    // Create output image
+    var pre_img = document.createElement("img");
+    pre_img.src = "{{ gabor }}";
+    pre_img.style.border = "5px groove black";
+    pre_img.style.height = "250px";
+    pre_img.style.width = "250px";
+    pre_img.style.marginTop = "22px";
+
+    // Create result text
+    var pre_result = document.createElement("h2");
+    pre_result.innerHTML = "Model Prediction: <b style='color: blue;'>{{ prediction }}</b>";
+
+    // Append output image and text to the output container
+    var outputDiv = document.getElementById("outputContainer");
+    outputDiv.appendChild(pre_img);
+    outputDiv.appendChild(pre_result);
+  }
+</script>
+
+
+{% endblock %}
